@@ -1,41 +1,64 @@
-# QuickSlot
+# QuickSlot 🏟️
 
-A premium sports slot booking app built with Flutter (Feature-first Clean Architecture, Riverpod) and a custom Node.js Express backend with PostgreSQL.
+A premium sports venue and slot booking app built with **Flutter (Feature-first Clean Architecture, Riverpod)** and a custom **Node.js Express backend with PostgreSQL**.
 
-## Setup Steps
+This project was built to demonstrate a scalable, concurrency-safe booking architecture where double-booking is impossible at the database level.
 
-### Backend
-1. Ensure you have Node.js and PostgreSQL (or a remote Postgres URL like Neon/Supabase) ready.
-2. Navigate to `/server`.
-3. Run `npm install`.
-4. Copy `.env.example` to `.env` and set your `DATABASE_URL`.
-5. Run `npm run init-db` to create the schema and seed venues/slots.
-6. Run `npm start` to start the REST API on port 3000.
+---
 
-### Flutter App
+## 🚀 Live Cloud Backend
+The backend is already fully deployed and seeded! You do not need to run the Node.js server locally to test the mobile app.
+- **API Server:** Hosted on Render (`https://swadesai-hackathon-app.onrender.com`)
+- **Database:** Hosted on Supabase (PostgreSQL with Connection Pooling enabled)
+
+---
+
+## 📱 Running the Mobile App
+
+Since the app is pre-configured to point to the live cloud backend, running the app is completely frictionless.
+
 1. Ensure the Flutter SDK is installed and `flutter doctor` is clean.
-2. Update the `baseUrl` in `lib/core/network/api_endpoints.dart` if your backend isn't running on `localhost:3000` (e.g., set to your computer's IP for a physical device or `10.0.2.2` for Android Emulator).
-3. Run `flutter pub get`.
-4. Run `flutter run`.
+2. Clone the repository and navigate into the project root.
+3. Fetch dependencies:
+   ```bash
+   flutter pub get
+   ```
+4. Run the app on your preferred device (Windows, Chrome, Android, or iOS):
+   ```bash
+   flutter run
+   ```
 
-## Architecture Note
-This project uses a **Feature-first Clean Architecture** for the Flutter client and a minimal but highly robust Node.js + Express backend.
-- **Backend:** Uses raw SQL with `pg` to guarantee absolute concurrency safety (no double booking). A Postgres `UNIQUE(slot_id)` constraint combined with a transaction and `SELECT ... FOR UPDATE` ensures atomicity.
-- **Frontend:** State is managed via Riverpod (`FutureProvider` and `StateNotifierProvider`). Features are segregated into `data` (models, repositories) and `presentation` (controllers, pages) layers.
+*(Note: If you wish to run the backend locally instead, navigate to `/server`, create a `.env` with a `DATABASE_URL`, run `npm install`, then `npm start`, and update `api_endpoints.dart` to point to localhost).*
 
-## Scope Decisions (What was cut and why)
-- **Full Authentication:** Cut in favor of a light `X-User-Id` header (via a dropdown in the UI) to focus entirely on the core booking experience and concurrency rules, as permitted by the instructions.
-- **Complex Animations:** Focused on premium styling (colors, glassmorphic layout) and core state handling rather than complex micro-animations due to time constraints.
+---
 
-## With One More Day
-- Implement Websockets for real-time slot status updates across all connected devices without manual refreshing.
-- Implement a local SQLite offline cache for "My Bookings" using `sqflite`.
-- Add comprehensive Unit Tests and Widget Tests.
-- Dockerize the backend properly with a `docker-compose.yml` for zero-friction setup.
+## 🏗️ Architecture & Technical Highlights
 
-## AI Usage Note
-AI was used to:
-- Generate boilerplate code for Freezed models and Riverpod providers.
+This project strictly follows modern, scalable best practices:
+
+- **Backend:** Uses raw SQL with `pg` to guarantee absolute concurrency safety (no double-booking). A Postgres `UNIQUE(slot_id)` constraint combined with a transaction and `SELECT * FROM slots FOR UPDATE` lock ensures perfect atomicity.
+- **Frontend:** State is managed purely via **Riverpod 3.x** (`FutureProvider` and `NotifierProvider`). The codebase is divided into a **Feature-first Clean Architecture** separating the `data` layer (models, DTOs, repositories) and the `presentation` layer (UI, controllers).
+- **Models:** Built with `Freezed` for immutability and robust JSON serialization.
+
+---
+
+## ✂️ Scope Decisions (What was cut & why)
+- **Full Authentication:** Cut in favor of a light `X-User-Id` header (via a dropdown in the app's top bar) to focus entirely on the core booking experience and backend concurrency rules, as permitted by the hackathon instructions.
+- **Complex Micro-Animations:** Focused on premium structural styling (colors, glassmorphic layout) and core state handling rather than complex animations due to time constraints.
+
+---
+
+## 🔮 With One More Day
+- **Real-time Sync:** Implement Websockets for real-time slot status updates across all connected devices (so slots turn red for everyone instantly without refreshing).
+- **Offline Mode:** Implement a local SQLite offline cache for "My Bookings" using `sqflite`.
+- **Testing:** Add comprehensive Unit Tests for Riverpod controllers and Widget Tests for the UI.
+- **Docker:** Dockerize the backend properly with a `docker-compose.yml` for zero-friction local setups.
+
+---
+
+## 🤖 AI Usage Note
+AI was utilized to:
+- Generate repetitive boilerplate code for Freezed models and Riverpod providers.
 - Scaffold the basic Express REST API structure and SQL seed scripts quickly.
 
-*Caught & Fixed:* AI initially suggested using SQLite locally, but because the rules strongly favored demonstrating scalable backend skills, I caught it and shifted the architecture to use a professional PostgreSQL setup, ensuring transactions handled the concurrency constraint flawlessly.
+*Caught & Fixed:* An AI assistant initially suggested using a local SQLite file for the backend. Because the hackathon rules strongly favored demonstrating scalable backend skills and robust concurrency, I intervened and shifted the architecture to use a professional PostgreSQL setup, ensuring transactions handled the double-booking constraint flawlessly in a real cloud environment.
