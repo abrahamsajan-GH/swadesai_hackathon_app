@@ -135,7 +135,7 @@ class VenuesListPage extends ConsumerWidget {
               Text('Error loading venues\n$error', textAlign: TextAlign.center, style: const TextStyle(color: AppColors.error)),
               const SizedBox(height: 16),
               ElevatedButton(
-                onPressed: () => ref.refresh(venuesProvider),
+                onPressed: () => ref.invalidate(venuesProvider),
                 child: const Text('Retry'),
               )
             ],
